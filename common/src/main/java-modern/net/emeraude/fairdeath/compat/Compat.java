@@ -40,4 +40,13 @@ public final class Compat {
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
         return equippable != null && equippable.slot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
     }
+
+    /**
+     * Operator-level gate for Commands.requires(). 26.4 rejects arbitrary lambdas there ("use
+     * PermissionProviderCheck instead") because the tree is serialised; this form works on 26.2+.
+     */
+    public static java.util.function.Predicate<CommandSourceStack> requiresLevel(int level) {
+        return net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+            new Permission.HasCommandLevel(PermissionLevel.byId(level))));
+    }
 }

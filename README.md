@@ -6,7 +6,7 @@ By default, your gear stays on you. The rest drops.
 Operators change that in a chest menu.
 Nothing to install on the client.
 
-Fabric and NeoForge, Minecraft 1.21.1, 26.2 and 26.3. No dependencies.
+Fabric and NeoForge, Minecraft 1.21.1, 26.2, 26.3 and 26.4. No dependencies.
 
 ## Five switches
 

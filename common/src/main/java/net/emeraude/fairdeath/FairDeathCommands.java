@@ -22,18 +22,22 @@ public final class FairDeathCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         // The Commands constructor runs more than once (startup validation, /reload).
         if (dispatcher.getRoot().getChild(FairDeath.MOD_ID) != null) return;
-        dispatcher.register(Commands.literal(FairDeath.MOD_ID)
+        var root = Commands.literal(FairDeath.MOD_ID)
             .then(Commands.literal("check").executes(FairDeathCommands::check))
             .then(Commands.literal("reload")
-                .requires(source -> Compat.hasPermission(source, OPERATOR))
+                .requires(Compat.requiresLevel(OPERATOR))
                 .executes(FairDeathCommands::reload))
             .then(Commands.literal("settings")
-                .requires(source -> Compat.hasPermission(source, OPERATOR))
-                .executes(FairDeathCommands::settings))
-            // Debug only, and operators only: the debug file can be left behind on a server.
-            .then(Commands.literal("kit")
-                .requires(source -> FairDeath.debug() && Compat.hasPermission(source, OPERATOR))
-                .executes(FairDeathCommands::kit)));
+                .requires(Compat.requiresLevel(OPERATOR))
+                .executes(FairDeathCommands::settings));
+        // Debug only, and operators only: the debug file can be left behind on a server. Decided when
+        // the tree is built (startup, /reload): 26.4 accepts only data-based checks in requires().
+        if (FairDeath.debug()) {
+            root.then(Commands.literal("kit")
+                .requires(Compat.requiresLevel(OPERATOR))
+                .executes(FairDeathCommands::kit));
+        }
+        dispatcher.register(root);
     }
 
     private static int kit(CommandContext<CommandSourceStack> ctx) {

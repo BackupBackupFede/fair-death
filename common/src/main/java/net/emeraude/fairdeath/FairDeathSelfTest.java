@@ -1,5 +1,6 @@
 package net.emeraude.fairdeath;
 
+import net.emeraude.fairdeath.compat.CommandTree;
 import com.mojang.authlib.GameProfile;
 import net.emeraude.fairdeath.core.Config;
 import net.emeraude.fairdeath.compat.Click;
@@ -60,7 +61,7 @@ public final class FairDeathSelfTest {
             ServerLevel level = server.overworld();
             String inventory = InventoryDump.requestedFile();
             if (inventory != null && !inventory.isBlank()) InventoryDump.write(server, java.nio.file.Path.of(inventory));
-            check(failures, "commands", server.getCommands().getDispatcher().getRoot().getChild(FairDeath.MOD_ID) != null
+            check(failures, "commands", CommandTree.has(server, FairDeath.MOD_ID)
                 ? null : "/fairdeath is not registered");
             check(failures, "lists", lists(server));
             check(failures, "categories", categories(server));
